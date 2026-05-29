@@ -1,9 +1,10 @@
 return { -- Highlight, edit, and navigate code
   'nvim-treesitter/nvim-treesitter',
-
+  branch = 'main',
   enabled = true,
   build = ':TSUpdate',
-  main = 'nvim-treesitter.configs', -- Sets main module to use for opts
+  -- main = 'nvim-treesitter.configs', -- Sets main module to use for opts
+  main = 'nvim-treesitter.config', -- Sets main module to use for opts
   init = function()
     -- Disable italics and other decorations
     vim.cmd([[
