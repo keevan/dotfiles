@@ -6,7 +6,9 @@
 return {
   -- INFO: used previously
   -- 'Frestein/lsp_lines.nvim',
-  'Maan2003/lsp_lines.nvim',
+  -- 'Maan2003/lsp_lines.nvim',
+  'keevan/lsp_lines.nvim',
+  branch = 'fix-validator-in-render-lua',
   enabled = true,
   event = 'LspAttach',
   opts = {},

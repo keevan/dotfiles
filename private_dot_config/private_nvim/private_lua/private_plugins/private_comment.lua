@@ -1,7 +1,7 @@
 -- For smart comments on <leader>/
 return {
   'numToStr/Comment.nvim',
-  enabled = true,
+  enabled = false,
   lazy = false,
   opts = {
     -- add any options here

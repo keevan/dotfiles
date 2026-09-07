@@ -31,6 +31,9 @@ return {
       mappings = '<C-S-0>',
       callbacks = {
         ['git.catalyst-au.net'] = require('gitlinker.hosts').get_gitlab_type_url,
+        ['git.catalyst-eu.net'] = require('gitlinker.hosts').get_gitlab_type_url,
+        ['git.catalyst-ca.net'] = require('gitlinker.hosts').get_gitlab_type_url,
+        ['git.catalyst-it.io'] = require('gitlinker.hosts').get_gitlab_type_url,
       },
     })
   end,
