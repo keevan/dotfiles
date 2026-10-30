@@ -218,6 +218,7 @@ assign [class="obsidian"] $ws6
 assign [class="signal"] $ws8
 assign [class="Signal"] $ws8
 assign [class="Wfica"] $ws2
+assign [class="Chromium-browser"] $ws2
 
 # Suspend/Sleep - similar to the lock screen but shift for more power.
 bindsym $super+Shift+L exec systemctl suspend
@@ -242,7 +243,12 @@ for_window [class="Org.gnome.Nautilus"] floating enable ; [class="Org.gnome.Naut
 focus_follows_mouse no
 
 # Toggle Work VPN
-bindsym $super+P exec nmcli con up 5c54ab5a-c640-43d7-8e33-ff4d54257bad || nmcli con down 5c54ab5a-c640-43d7-8e33-ff4d54257bad
+# bindsym $super+P exec nmcli con up 5c54ab5a-c640-43d7-8e33-ff4d54257bad || nmcli con down 5c54ab5a-c640-43d7-8e33-ff4d54257bad # old vpn
+# bindsym $super+P exec nmcli con up 2b68f90c-c6b3-4c3e-aa26-c4faa310081c || nmcli con down 2b68f90c-c6b3-4c3e-aa26-c4faa310081c # new vpn (ovpn) 2026-10-28
+
+# new vpn (wireguard) 2026-10-28
+# bindsym $super+P exec sh -c 'ID=1be57be7-1631-4668-a9de-74b531f2f68b; nmcli -g GENERAL.STATE con show "$ID" | grep -q activated && nmcli con down "$ID" || nmcli con up "$ID"'
+bindsym $super+P exec "sh -c 'ID=1be57be7-1631-4668-a9de-74b531f2f68b; nmcli -g GENERAL.STATE con show $ID | grep -q activated && nmcli con down $ID || nmcli con up $ID'"
 
 # Picom - Compositor (for transparent bg - #ricing)
 exec_always --no-startup-id picom -b -f
@@ -259,17 +265,19 @@ focus_on_window_activation none
 tiling_drag off
 
 # "Super" launcher
-bindsym $super+G exec xdg-open https://google.com ; workspace number $ws2 ;
+# Can update default using `sudo update-alternatives --config x-www-browser`
+bindsym $super+G exec x-www-browser ; workspace number $ws2 ;
 bindsym $super+C exec CatalystElementDesktop || catalystau-element-desktop
 bindsym $super+E exec nautilus ~
 bindsym $super+M exec xdg-open https://music.youtube.com ; workspace number $ws2 ;
 # bindsym $super+8 exec flatpak run org.telegram.desktop ; workspace number $ws8 ;
-bindsym $super+8 exec signal-desktop ; workspace number $ws8 ;
+bindsym $super+8 exec XDG_CURRENT_DESKTOP=GNOME signal-desktop ; workspace number $ws8 ;
 bindsym $super+9 exec google-chrome https://teams.microsoft.com ; workspace number $ws9 ;
 bindsym $super+T exec thunderbird
 bindsym $super+K exec keepassxc
 bindsym $super+O exec obinskit
-bindsym $mod+Shift+N exec obsidian ;
+# bindsym $mod+Shift+N exec "pgrep -x obsidian || obsidian --no-sandbox"
+bindsym $mod+Shift+N exec "pgrep -x obsidian || obsidian"
 bindsym $super+U exec xdg-open https://youtube.com ; workspace number $ws2 ;
 
 # Toggle visual notifications (i.e. do not disturb mode)
@@ -289,10 +297,12 @@ bindsym $super+B exec "$HOME/.config/i3/wall-switcher" ; exec feh --bg-scale $HO
 # Quick way to help dev environment until I think of a better way
 # Switch to browser, refresh (and hit enter in case a warning shows up) then returns back to code workspace
 # Not sure what alt-M does in VIM so using it for now
-bindsym $mod+M workspace number $ws2 ; exec sleep 0.1 && xdotool key 'F5' && sleep 0.1 && xdotool key 'space' && xdotool key 'alt+1'
+# bindsym $mod+M workspace number $ws2 ; exec sleep 0.1 && xdotool key 'F5' && sleep 0.1 && xdotool key 'space' && xdotool key 'alt+1'
 
+# bindsym $mod+Shift+B exec sh -c 'sleep 0.5 && /home/kevinpham/personal/rust/balance/partnership-form "$(xclip -o -selection clipboard)"'
+# bindsym $mod+Shift+V exec kitty /home/kevinpham/personal/rust/balance/partnership-form
 bindsym $mod+Shift+V exec sh -c 'sleep 0.5 && xdotool type "$(xclip -o -selection clipboard | tr "\\n" "\\r")"'
-
+# bindsym $mod+Shift+V exec sh -c 'sleep 0.5 && xdotool type "$(xclip -o -selection clipboard | sed "s/–/-/g; s/—/-/g" | tr "\\n" "\\r")"'
 
 # gaps outer 16px
 
@@ -307,4 +317,12 @@ bindsym XF86AudioPrev exec playerctl previous
 
 # Toggles bluetooth headset
 bindsym $mod+Shift+M exec bluetoothctl -- devices Connected | grep AC:80:0A:B6:D9:A5 && bluetoothctl -- disconnect AC:80:0A:B6:D9:A5 || bluetoothctl -- connect AC:80:0A:B6:D9:A5
-bindsym $mod+O exec ~/scripts/meet
+# Dualshock (ds3)
+# bindsym $mod+Shift+D exec bluetoothctl -- devices Connected | grep 06:02:5D:87:63:25 && bluetoothctl -- disconnect 06:02:5D:87:63:25 || bluetoothctl -- connect 06:02:5D:87:63:25
+# TODO add a quick capture hotkey
+# bindsym $mod+O exec ~/scripts/meet
+# bindsym $mod+O exec nix develop /home/kevinpham/work/green-team/. -c ~/work/green-team/runsheet/runsheet
+
+
+exec --no-startup-id /bin/sh -c 'cd ~/Downloads/parakeet-toggle-dictation && .venv/bin/python dictate.py daemon >> ~/.cache/parakeet-dictation/daemon.log 2>&1'
+bindsym $mod+Shift+D exec --no-startup-id ~/Downloads/parakeet-toggle-dictation/.venv/bin/python ~/Downloads/parakeet-toggle-dictation/dictate.py toggle
