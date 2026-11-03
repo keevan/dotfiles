@@ -1,0 +1,84 @@
+[global]
+
+# Which monitor should the notifications be displayed on (see next one)
+monitor = 0
+
+[global]
+    font = JetBrainsMono Nerd Font Mono 10
+    # allow_markup = yes
+    markup = full
+    indicate_hidden = yes
+
+    #   %a  appname
+    #   %s  summary
+    #   %b  body
+    #   %i  iconname (including its path)
+    #   %I  iconname (without its path)
+    #   %p  progress value if set ([  0%] to [100%]) or nothing
+    # format = "<big>%s</big>\n<small>%b</small>"
+    format = "<b>%s</b>\n<small>%b</small>"
+
+    sort = yes
+    # "left", "center" and "right"
+    alignment = left
+    # bounce_freq = 0
+    show_age_threshold = 60
+    word_wrap = yes
+    ignore_newline = no
+
+    # geometry = "300x5-20+40"
+    # geometry = "900x0-30+20"
+    width = 300
+    origin = top-right
+    offset = 30x20
+    notification_limit = 5
+
+    transparency = 1
+    idle_threshold = 120
+    monitor = 0
+    follow = mouse
+    sticky_history = yes
+    line_height = 0
+    separator_height = 2
+    padding = 8
+    horizontal_padding = 8
+    separator_color = frame
+    frame_color = "#000000"
+    startup_notification = false
+    # dmenu = /usr/bin/dmenu -p dunst:
+    dmenu = /usr/bin/rofi -dmenu -p action:
+    browser = /usr/bin/firefox -new-tab
+
+    show_indicators = yes
+    mouse_left_click = do_action, close_current
+    mouse_middle_click = close_all
+    mouse_right_click = close_current
+
+[frame]
+    width = 2
+    color = "#000000"
+
+[shortcuts]
+    # 'ctrl', 'mod1' (the alt-key), 'mod2', 'mod3'
+    close = mod1+n
+    close_all = mod1+ctrl+n
+    history = mod1+shift+n
+
+    # context menu
+    context = ctrl+shift+period
+
+[urgency_low]
+    background = "#000000"
+    foreground = "#aaaaaa"
+    timeout = 5
+
+[urgency_normal]
+    background = "#000000"
+    foreground = "#eeeeee"
+    timeout = 5
+
+[urgency_critical]
+    background = "#000000"
+    foreground = "#eeeeee"
+    frame_color = "#ff0000"
+    timeout = 0
