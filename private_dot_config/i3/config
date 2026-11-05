@@ -8,6 +8,7 @@
 set $super Mod4
 # Alt key
 set $mod Mod1
+set $modR 135
 
 # Font for window titles. Will also be used by the bar unless a different font
 # is used in the bar {} block below.
@@ -325,4 +326,15 @@ bindsym $mod+Shift+M exec bluetoothctl -- devices Connected | grep AC:80:0A:B6:D
 
 
 exec --no-startup-id /bin/sh -c 'cd ~/Downloads/parakeet-toggle-dictation && .venv/bin/python dictate.py daemon >> ~/.cache/parakeet-dictation/daemon.log 2>&1'
-bindsym $mod+Shift+D exec --no-startup-id ~/Downloads/parakeet-toggle-dictation/.venv/bin/python ~/Downloads/parakeet-toggle-dictation/dictate.py toggle
+# Push-to-talk: toggle ON at key press, toggle OFF at key release
+bindsym $mod+Shift+D exec --no-startup-id ~/Downloads/parakeet-toggle-dictation/ptt.sh press
+bindsym --release $mod+Shift+D exec --no-startup-id ~/Downloads/parakeet-toggle-dictation/ptt.sh release
+exec --no-startup-id ~/Downloads/parakeet-toggle-dictation/mouse-ptt.sh 8
+# Hide button 8 (Back) from apps; the watcher still sees the physical button
+exec_always --no-startup-id xinput set-button-map "Logitech USB Receiver Mouse" 1 2 3 4 5 6 7 0 9 10 11 12 13 14 15 16 17 18 19 20
+
+# Open daily note in obsidian (fn1)
+bindsym F1 exec --no-startup-id ~/.config/i3/obsidian.sh "daily-notes"
+bindsym F3 exec --no-startup-id ~/.config/i3/obsidian.sh open "1 - Projects/Work/Catalyst/Catalyst.md"
+# bindsym F4 exec --no-startup-id ~/.config/i3/obsidian.sh open "/home/kevinpham/tks/$(date +%Y-%m).tks"
+# bindsym F4 exec --no-startup-id ~/.config/i3/obsidian.sh "project-manager:open-projects"
