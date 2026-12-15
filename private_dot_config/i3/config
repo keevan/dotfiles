@@ -99,8 +99,8 @@ bindsym $mod+a focus parent
 
 # Define names for default workspaces for which we configure key bindings later on.
 # We use variables to avoid repeating the names in multiple places.
-set $ws1 "1 terminal"
-set $ws2 "2 browser"
+set $ws1 "1"
+set $ws2 "2"
 set $ws3 "3"
 set $ws4 "4"
 set $ws5 "5"
@@ -325,12 +325,12 @@ bindsym $mod+Shift+M exec bluetoothctl -- devices Connected | grep AC:80:0A:B6:D
 # bindsym $mod+O exec nix develop /home/kevinpham/work/green-team/. -c ~/work/green-team/runsheet/runsheet
 
 
-exec --no-startup-id /bin/sh -c 'cd ~/Downloads/parakeet-toggle-dictation && .venv/bin/python dictate.py daemon >> ~/.cache/parakeet-dictation/daemon.log 2>&1'
+exec_always --no-startup-id ~/Downloads/parakeet-toggle-dictation/restart.sh
 # Push-to-talk: toggle ON at key press, toggle OFF at key release
 bindsym $mod+Shift+D exec --no-startup-id ~/Downloads/parakeet-toggle-dictation/ptt.sh press
 bindsym --release $mod+Shift+D exec --no-startup-id ~/Downloads/parakeet-toggle-dictation/ptt.sh release
 
-exec --no-startup-id ~/Downloads/parakeet-toggle-dictation/mouse-ptt.sh
+# (mouse watcher is started by restart.sh above)
 # Back button (8): hold-to-talk typing. Forward button (9): hold-to-talk straight into today's timesheet
 # Hide button 8 (Back) from apps; the watcher still sees the physical button
 exec_always --no-startup-id xinput set-button-map "Logitech USB Receiver Mouse" 1 2 3 4 5 6 7 0 0 10 11 12 13 14 15 16 17 18 19 20
@@ -338,6 +338,7 @@ exec_always --no-startup-id xinput set-button-map "Logitech USB Receiver Mouse" 
 # Open daily note in obsidian (fn1)
 bindsym F1 exec --no-startup-id ~/.config/i3/obsidian.sh "daily-notes"
 bindsym F3 exec --no-startup-id ~/.config/i3/obsidian.sh open "1 - Projects/Work/Catalyst/Catalyst.md"
+bindsym F4 exec --no-startup-id ~/.config/i3/obsidian.sh open "1 - Projects/Personal/Streamline Workflow/Streamline Workflow.md"
 # bindsym F4 exec --no-startup-id ~/.config/i3/obsidian.sh open "/home/kevinpham/tks/$(date +%Y-%m).tks"
 # bindsym F4 exec --no-startup-id ~/.config/i3/obsidian.sh "project-manager:open-projects"
 # Timesheet dictation is on the mouse Forward button (see mouse-ptt.sh 9 above)
