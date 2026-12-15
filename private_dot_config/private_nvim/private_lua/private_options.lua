@@ -152,8 +152,9 @@ vim.api.nvim_create_autocmd({ 'UIEnter' }, {
 vim.api.nvim_create_autocmd({ 'BufRead', 'BufNewFile' }, {
   pattern = '*',
   callback = function(args)
-    local name = vim.api.nvim_buf_get_name(args.buf)
-    if name:match('sql') then
+    -- Match the file name only, not the directory path (e.g. report/sql/*.php)
+    local name = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(args.buf), ':t')
+    if name:match('sql') and vim.bo[args.buf].filetype == '' then
       vim.bo[args.buf].filetype = 'sql'
     end
   end,
